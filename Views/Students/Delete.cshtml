@@ -1,0 +1,48 @@
+@model Student
+@{
+    ViewData["Title"] = "حذف الطالب";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger">
+            <div class="card-header py-3" style="background: linear-gradient(135deg, #dc3545, #b02a37);">
+                <h4 class="mb-0 text-white">
+                    <i class="bi bi-exclamation-triangle me-2"></i>تأكيد الحذف
+                </h4>
+            </div>
+            <div class="card-body p-4 text-center">
+                <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:70px; height:70px;">
+                    <i class="bi bi-person-x-fill text-danger fs-2"></i>
+                </div>
+                <p class="fs-5 mb-1">هل أنت متأكد من حذف بيانات الطالب؟</p>
+                <p class="text-muted mb-4 small">هذا الإجراء لا يمكن التراجع عنه</p>
+
+                <div class="bg-light rounded-3 p-3 mb-4 text-start">
+                    <dl class="row mb-0 gy-1">
+                        <dt class="col-sm-5 text-muted">الاسم</dt>
+                        <dd class="col-sm-7 fw-semibold mb-0">@Model.Name</dd>
+
+                        <dt class="col-sm-5 text-muted">البريد الإلكتروني</dt>
+                        <dd class="col-sm-7 mb-0">@Model.Email</dd>
+
+                        <dt class="col-sm-5 text-muted">التخصص</dt>
+                        <dd class="col-sm-7 mb-0">@Model.Department</dd>
+                    </dl>
+                </div>
+
+                <form asp-action="Delete" method="post" class="d-flex gap-2 justify-content-center">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>نعم، احذف الطالب
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-lg me-1"></i>إلغاء
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

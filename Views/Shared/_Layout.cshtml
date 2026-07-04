@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - إدارة الطلاب</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar-brand { font-weight: 700; letter-spacing: 0.5px; }
+        .card { border: none; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border-radius: 12px; }
+        .card-header { border-radius: 12px 12px 0 0 !important; background: linear-gradient(135deg, #0d6efd, #0a58ca); }
+        .btn { border-radius: 8px; }
+        .table thead th { background-color: #f1f3f5; font-weight: 600; }
+        .badge-dept { background-color: #e9f2ff; color: #0d6efd; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Students" asp-action="Index">
+                <i class="bi bi-mortarboard-fill me-2"></i>إدارة الطلاب
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white" asp-controller="Students" asp-action="Index">
+                    <i class="bi bi-people-fill me-1"></i>جميع الطلاب
+                </a>
+                <a class="nav-link text-white" asp-controller="Students" asp-action="Create">
+                    <i class="bi bi-plus-circle me-1"></i>إضافة طالب
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        @if (TempData["Success"] is string msg)
+        {
+            <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>@msg</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="text-center py-3 text-muted small mt-4 border-top">
+        &copy; @DateTime.Now.Year — Students Management System
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
